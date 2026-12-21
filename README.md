@@ -1,14 +1,18 @@
 # StudyPilot AI
 
-A RAG-based study tutor and planner
+## [▶ Open StudyPilot AI](https://taha-siddiqui97.github.io/StudyPilot-AI/)
+
+Open the live app in your browser. No installation, sign-in or API key is needed to try the example schedule, import a syllabus, practise questions or use the focus timer. Select **Start my plan** to replace the example with your own subjects.
+
+Your study data stays in this browser unless you export it or use optional cloud features. For AI-generated answers, connect your own Groq key in **Settings → Groq Cloud AI**. Without a key, the tutor shows matching passages from your notes.
 
 **RTD 2026 · Version 2.3**
 
 StudyPilot AI turns a syllabus, exam dates and available study hours into a daily plan. Students can import notes, practise exam questions, review weak topics and use a Pomodoro timer. Each recorded result updates the plan. The optional AI tutor uses Groq to explain passages and cite the source pages.
 
-[Quick start](#run-the-app) · [Classroom demo](#five-minute-classroom-walkthrough) · [Groq setup](#groq-cloud-integration) · [Tests](#tests-and-evaluation)
+[Run locally](#run-locally) · [Classroom demo](#five-minute-classroom-walkthrough) · [Groq setup](#groq-cloud-integration) · [Tests](#tests-and-evaluation)
 
-## Run the app
+## Run locally
 
 Clone the repository or extract the project archive. Open a terminal in the folder that contains this README.
 
@@ -69,11 +73,11 @@ Run `npm test` with Node.js 22.18 or later. This includes Worker routing and moc
 
 The local benchmark uses six synthetic passages paired with six questions. The score is how often the expected document ranks first. The optional live benchmark also checks whether the generated answer cites an existing ID and the expected source. This small test cannot measure educational outcomes, answer accuracy in general or real-world hallucination rates. The automated suite uses simulated Groq responses.
 
-## Optional GitHub Pages deployment
+## GitHub Pages deployment
 
-The workflow template in `docs/pages.yml.example` is inactive. To enable it, copy it to `.github/workflows/pages.yml` and commit that file with permission to manage workflows. If Pages is available for this repository, choose **Settings → Pages → GitHub Actions**, then **Actions → Deploy StudyPilot → Run workflow**. The workflow tests the code and publishes only `public/`. Check the Pages visibility before deploying.
+[The live app](https://taha-siddiqui97.github.io/StudyPilot-AI/) is served from the root of the [gh-pages branch](https://github.com/taha-siddiqui97/StudyPilot-AI/tree/gh-pages). It contains the files from `public/` and a `.nojekyll` marker. The private server and server credentials are excluded.
 
-Never put an API key in the workflow or browser assets. Pages has no access to the private deployment’s server key. The static edition supports a personal Groq key for the current browser tab.
+For a new release, run `npm test` on `main`, then publish the tested contents of `public/` to the root of `gh-pages`, keeping `.nojekyll`. Changes on `main` alone do not update the live app. Check [Pages deployment runs](https://github.com/taha-siddiqui97/StudyPilot-AI/actions) after publishing.
 
 ## Dependencies
 
