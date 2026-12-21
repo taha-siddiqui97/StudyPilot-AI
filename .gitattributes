@@ -1,5 +1,0 @@
-* text=auto
-*.ttf binary
-*.js text eol=lf
-*.mjs text eol=lf
-*.sh text eol=lf
